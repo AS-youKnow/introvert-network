@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introvert's Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">Introvert's Network <span class="blink">_</span></div>
+            <div class="nav-links">
+                <button onclick="navigateTo('home')" class="nav-btn active">Home</button>
+                <button onclick="navigateTo('quiz')" class="nav-btn">Quiz</button>
+                <button onclick="navigateTo('dashboard')" class="nav-btn" id="nav-dashboard" disabled>Dashboard</button>
+            </div>
+        </nav>
+
+        <!-- Sections -->
+        <main>
+            <!-- Landing Page -->
+            <section id="home" class="view active">
+                <div class="hero">
+                    <h1 class="glitch" data-text="Connect without Talking.">Connect without Talking.</h1>
+                    <p class="subtitle">The social network for developers who prefer code over small talk.</p>
+                    <div class="cta-group">
+                        <button onclick="navigateTo('quiz')" class="btn primary">Start Matching algorithm.exe</button>
+                        <button onclick="showRoast()" class="btn secondary">GitHub Roast</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="view hidden">
+                <div class="container">
+                    <h2>Compatibility Protocol</h2>
+                    <form id="quiz-form" onsubmit="handleQuizSubmit(event)">
+                        <div class="form-group">
+                            <label>1. It's 2 AM. Status?</label>
+                            <select name="schedule" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="night_owl">Debugging (Night Owl)</option>
+                                <option value="morning_lark">Sleeping (Morning Lark)</option>
+                                <option value="chaos">What is time? (Chaos Mode)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>2. In a group project, you are:</label>
+                            <select name="leadership" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="leader">The Dictator (Leader)</option>
+                                <option value="follower">The Ghost (Follower)</option>
+                                <option value="solo">The Lone Wolf</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>3. Code Style:</label>
+                            <select name="style" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="clean">Clean Freak</option>
+                                <option value="spaghetti">Spaghetti Artist</option>
+                                <option value="comments">Comments > Code</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn primary">Run Matching...</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="view hidden">
+                <div class="container">
+                    <h2>Daily Match Found</h2>
+                    <div class="match-card">
+                        <div class="avatar" id="match-avatar">🤖</div>
+                        <h3 id="match-name">Binary_Wizard</h3>
+                        <div class="compatibility-score">
+                            <span id="match-score">92</span>% Match
+                        </div>
+                        <div class="tags">
+                            <span class="tag">Night Owl</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Clean Code</span>
+                        </div>
+                        <div class="actions">
+                            <button onclick="startChat()" class="btn primary">Open Terminal (Chat)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section id="chat" class="view hidden">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <span>Secure Connection: Binary_Wizard</span>
+                        <span class="status-indicator online"></span>
+                    </div>
+                    <div class="chat-window" id="chat-window">
+                        <div class="message system">Connection established. Say hello world.</div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="message-input" placeholder="Type a message..." onkeypress="handleChatInput(event)">
+                        <button onclick="sendMessage()" class="btn icon">></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Roast Modal -->
+    <div id="roast-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeRoast()">&times;</span>
+            <h3>GitHub Roast 🔥</h3>
+            <p id="roast-text">Analyzing your spaghetti code...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
